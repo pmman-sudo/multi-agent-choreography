@@ -1,0 +1,6874 @@
+{
+  "python": "3.12.16",
+  "system": "Linux",
+  "repeats": 15,
+  "batch": 200,
+  "usd_per_cpu_hour": 0.05,
+  "summary": {
+    "single": {
+      "correct": 13,
+      "cases": 16,
+      "escalations": 4,
+      "mean_turns": 1,
+      "mean_us": 4.2311215833333335,
+      "median_batch_us": 4.0393925,
+      "cpu_us": 4.194068895833333,
+      "estimated_usd": 5.825095688657408e-11,
+      "api_usd": 0
+    },
+    "supervisor": {
+      "correct": 13,
+      "cases": 16,
+      "escalations": 5,
+      "mean_turns": 3.0625,
+      "mean_us": 10.739182125,
+      "median_batch_us": 9.926465,
+      "cpu_us": 10.631151000000001,
+      "estimated_usd": 1.47654875e-10,
+      "api_usd": 0
+    },
+    "debate": {
+      "correct": 14,
+      "cases": 16,
+      "escalations": 4,
+      "mean_turns": 5,
+      "mean_us": 16.036640125,
+      "median_batch_us": 15.4343725,
+      "cpu_us": 15.866832166666665,
+      "estimated_usd": 2.203726689814815e-10,
+      "api_usd": 0
+    },
+    "control": {
+      "correct": 14,
+      "cases": 16,
+      "escalations": 4,
+      "mean_turns": 1,
+      "mean_us": 7.623176395833333,
+      "median_batch_us": 7.257315,
+      "cpu_us": 7.49251725,
+      "estimated_usd": 1.0406273958333334e-10,
+      "api_usd": 0
+    }
+  },
+  "examples": {
+    "single": {
+      "checkout": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, pool timeout.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "database": 5
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "database"
+      },
+      "images": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "storage": 4
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      },
+      "catalog": {
+        "pick": "network",
+        "summary": "Likely network issue based on dns failure, packet loss.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "network": 4
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "network"
+      },
+      "worker": {
+        "pick": "memory",
+        "summary": "Likely memory issue based on memory high, oom killed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "memory": 4
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "memory"
+      },
+      "payments": {
+        "pick": "database",
+        "summary": "Likely database issue based on pool timeout.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "database": 6,
+              "network": 4
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "network"
+      },
+      "ingest": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "storage": 3,
+              "memory": 3
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "memory"
+      },
+      "search": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, slow query.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "memory": 3,
+              "database": 5
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "database"
+      },
+      "exports": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "network": 2,
+              "storage": 4
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "storage"
+      },
+      "sync": {
+        "pick": "database",
+        "summary": "Likely database issue based on pool timeout, slow query.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "database": 4,
+              "network": 3
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "database"
+      },
+      "gateway": {
+        "pick": "network",
+        "summary": "Likely network issue based on packet loss, resolver timeout.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "network": 3,
+              "database": 2
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "batch": {
+        "pick": "database",
+        "summary": "Likely database issue based on slow query.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "memory": 1,
+              "storage": 1,
+              "database": 2
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "ask"
+      },
+      "reports": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "storage": 3,
+              "memory": 3
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "ask"
+      },
+      "billing": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {}
+          }
+        ],
+        "lookups": 1,
+        "expected": "ask"
+      },
+      "queue": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {}
+          }
+        ],
+        "lookups": 0,
+        "expected": "ask"
+      },
+      "proxy": {
+        "pick": "network",
+        "summary": "Likely network issue based on packet loss.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "network": 3
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "backup": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on writes failed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "rank",
+            "data": {
+              "storage": 2
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      }
+    },
+    "supervisor": {
+      "checkout": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, pool timeout.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "database": 5
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "database": 5
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "database"
+      },
+      "images": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "storage": 4
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "storage": 4
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      },
+      "catalog": {
+        "pick": "network",
+        "summary": "Likely network issue based on dns failure, packet loss.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "network": 4
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "network": 4
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "network"
+      },
+      "worker": {
+        "pick": "memory",
+        "summary": "Likely memory issue based on memory high, oom killed.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "memory": 4
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "memory": 4
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "memory"
+      },
+      "payments": {
+        "pick": "network",
+        "summary": "Likely network issue based on dns failure, packet loss.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "database": 2,
+              "network": 4
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "database": 2,
+              "network": 4
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "network"
+      },
+      "ingest": {
+        "pick": "memory",
+        "summary": "Likely memory issue based on oom killed.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "storage": 1,
+              "memory": 3
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "storage": 1,
+              "memory": 3
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "memory"
+      },
+      "search": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, slow query.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "memory": 1
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "database": 5
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "memory": 1,
+              "database": 5
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "database"
+      },
+      "exports": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "storage": 4
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "network": 1
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "storage": 4,
+              "network": 1
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "storage"
+      },
+      "sync": {
+        "pick": "database",
+        "summary": "Likely database issue based on pool timeout, slow query.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "database": 4,
+              "network": 3
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "database": 4,
+              "network": 3
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "database"
+      },
+      "gateway": {
+        "pick": "network",
+        "summary": "Likely network issue based on packet loss, resolver timeout.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "network": 3,
+              "database": 2
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "network": 3,
+              "database": 2
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "batch": {
+        "pick": "database",
+        "summary": "Likely database issue based on slow query.",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "memory": 1,
+              "storage": 1
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "database": 2
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "memory": 1,
+              "storage": 1,
+              "database": 2
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "ask"
+      },
+      "reports": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "storage": 3,
+              "memory": 3
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "storage": 3,
+              "memory": 3
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "ask"
+      },
+      "billing": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {}
+          }
+        ],
+        "lookups": 1,
+        "expected": "ask"
+      },
+      "queue": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {}
+          }
+        ],
+        "lookups": 0,
+        "expected": "ask"
+      },
+      "proxy": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "services",
+            "action": "report distinct signals",
+            "data": {
+              "network": 1
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "network": 1
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "backup": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "supervisor",
+            "action": "delegate",
+            "data": {
+              "resources": [
+                "memory",
+                "storage"
+              ],
+              "services": [
+                "network",
+                "database"
+              ]
+            }
+          },
+          {
+            "role": "resources",
+            "action": "report distinct signals",
+            "data": {
+              "storage": 1
+            }
+          },
+          {
+            "role": "supervisor",
+            "action": "merge",
+            "data": {
+              "storage": 1
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      }
+    },
+    "debate": {
+      "checkout": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, pool timeout.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "database": 5
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "database": 5
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "database",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "database"
+      },
+      "images": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "storage",
+              "scores": {
+                "storage": 4
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "storage",
+              "scores": {
+                "storage": 4
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "storage",
+              "alternative": "storage",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "storage",
+              "alternative": "storage",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "storage",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      },
+      "catalog": {
+        "pick": "network",
+        "summary": "Likely network issue based on dns failure, packet loss.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "network",
+              "scores": {
+                "network": 4
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "network",
+              "scores": {
+                "network": 4
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "network",
+              "alternative": "network",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "network",
+              "alternative": "network",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "network",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "network"
+      },
+      "worker": {
+        "pick": "memory",
+        "summary": "Likely memory issue based on memory high, oom killed.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "memory",
+              "scores": {
+                "memory": 4
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "memory",
+              "scores": {
+                "memory": 4
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "memory",
+              "alternative": "memory",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "memory",
+              "alternative": "memory",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "memory",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "memory"
+      },
+      "payments": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "database": 6,
+                "network": 4
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "network",
+              "scores": {
+                "database": 2,
+                "network": 4
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "network",
+              "alternative": "database",
+              "margin": 2
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "network",
+              "margin": 2
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "ask",
+              "margins": [
+                2,
+                2
+              ]
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "network"
+      },
+      "ingest": {
+        "pick": "memory",
+        "summary": "Likely memory issue based on oom killed.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {
+                "storage": 3,
+                "memory": 3
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "memory",
+              "scores": {
+                "storage": 1,
+                "memory": 3
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "memory",
+              "alternative": "ask",
+              "margin": -3
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "memory",
+              "margin": 3
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "memory",
+              "margins": [
+                -3,
+                3
+              ]
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "memory"
+      },
+      "search": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, slow query.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "memory": 3,
+                "database": 5
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "memory": 1,
+                "database": 5
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "database",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "database"
+      },
+      "exports": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "storage",
+              "scores": {
+                "network": 2,
+                "storage": 4
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "storage",
+              "scores": {
+                "network": 1,
+                "storage": 4
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "storage",
+              "alternative": "storage",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "storage",
+              "alternative": "storage",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "storage",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "storage"
+      },
+      "sync": {
+        "pick": "database",
+        "summary": "Likely database issue based on pool timeout, slow query.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "database": 4,
+                "network": 3
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "database": 4,
+                "network": 3
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "database",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "database"
+      },
+      "gateway": {
+        "pick": "network",
+        "summary": "Likely network issue based on packet loss, resolver timeout.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "network",
+              "scores": {
+                "network": 3,
+                "database": 2
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "network",
+              "scores": {
+                "network": 3,
+                "database": 2
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "network",
+              "alternative": "network",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "network",
+              "alternative": "network",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "network",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "batch": {
+        "pick": "database",
+        "summary": "Likely database issue based on slow query.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "memory": 1,
+                "storage": 1,
+                "database": 2
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "database",
+              "scores": {
+                "memory": 1,
+                "storage": 1,
+                "database": 2
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "database",
+              "alternative": "database",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "database",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "ask"
+      },
+      "reports": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {
+                "storage": 3,
+                "memory": 3
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {
+                "storage": 3,
+                "memory": 3
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "ask",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "ask",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "ask",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "ask"
+      },
+      "billing": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {}
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {}
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "ask",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "ask",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "ask",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 1,
+        "expected": "ask"
+      },
+      "queue": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {}
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {}
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "ask",
+              "margin": 0
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "ask",
+              "margin": 0
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "ask",
+              "margins": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "lookups": 0,
+        "expected": "ask"
+      },
+      "proxy": {
+        "pick": "network",
+        "summary": "Likely network issue based on packet loss.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "network",
+              "scores": {
+                "network": 3
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {
+                "network": 1
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "network",
+              "margin": 3
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "network",
+              "alternative": "ask",
+              "margin": -1
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "network",
+              "margins": [
+                3,
+                -1
+              ]
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "backup": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on writes failed.",
+        "trace": [
+          {
+            "role": "frequency",
+            "action": "propose",
+            "data": {
+              "pick": "storage",
+              "scores": {
+                "storage": 2
+              }
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "propose",
+            "data": {
+              "pick": "ask",
+              "scores": {
+                "storage": 1
+              }
+            }
+          },
+          {
+            "role": "frequency",
+            "action": "challenge",
+            "data": {
+              "opponent": "ask",
+              "alternative": "storage",
+              "margin": 2
+            }
+          },
+          {
+            "role": "diversity",
+            "action": "challenge",
+            "data": {
+              "opponent": "storage",
+              "alternative": "ask",
+              "margin": -1
+            }
+          },
+          {
+            "role": "judge",
+            "action": "verdict",
+            "data": {
+              "pick": "storage",
+              "margins": [
+                2,
+                -1
+              ]
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      }
+    },
+    "control": {
+      "checkout": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, pool timeout.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "database"
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "database"
+      },
+      "images": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "storage"
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      },
+      "catalog": {
+        "pick": "network",
+        "summary": "Likely network issue based on dns failure, packet loss.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "network"
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "network"
+      },
+      "worker": {
+        "pick": "memory",
+        "summary": "Likely memory issue based on memory high, oom killed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "memory"
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "memory"
+      },
+      "payments": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "ask"
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "network"
+      },
+      "ingest": {
+        "pick": "memory",
+        "summary": "Likely memory issue based on oom killed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "memory"
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "memory"
+      },
+      "search": {
+        "pick": "database",
+        "summary": "Likely database issue based on connections full, slow query.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "database"
+            }
+          }
+        ],
+        "lookups": 5,
+        "expected": "database"
+      },
+      "exports": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on no space, writes failed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "storage"
+            }
+          }
+        ],
+        "lookups": 4,
+        "expected": "storage"
+      },
+      "sync": {
+        "pick": "database",
+        "summary": "Likely database issue based on pool timeout, slow query.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "database"
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "database"
+      },
+      "gateway": {
+        "pick": "network",
+        "summary": "Likely network issue based on packet loss, resolver timeout.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "network"
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "batch": {
+        "pick": "database",
+        "summary": "Likely database issue based on slow query.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "database"
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "ask"
+      },
+      "reports": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "ask"
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "ask"
+      },
+      "billing": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "ask"
+            }
+          }
+        ],
+        "lookups": 1,
+        "expected": "ask"
+      },
+      "queue": {
+        "pick": "ask",
+        "summary": "Escalate (weak or conflicting evidence). Can you provide an independent metric or log?",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "ask"
+            }
+          }
+        ],
+        "lookups": 0,
+        "expected": "ask"
+      },
+      "proxy": {
+        "pick": "network",
+        "summary": "Likely network issue based on packet loss.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "network"
+            }
+          }
+        ],
+        "lookups": 3,
+        "expected": "network"
+      },
+      "backup": {
+        "pick": "storage",
+        "summary": "Likely storage issue based on writes failed.",
+        "trace": [
+          {
+            "role": "generalist",
+            "action": "compare both views",
+            "data": {
+              "pick": "storage"
+            }
+          }
+        ],
+        "lookups": 2,
+        "expected": "storage"
+      }
+    }
+  },
+  "samples_case_wall_ns_cpu_ns": {
+    "single": [
+      [
+        "checkout",
+        1421405,
+        1415981
+      ],
+      [
+        "images",
+        682802,
+        682230
+      ],
+      [
+        "catalog",
+        572295,
+        571769
+      ],
+      [
+        "worker",
+        674612,
+        673844
+      ],
+      [
+        "payments",
+        884244,
+        883535
+      ],
+      [
+        "ingest",
+        886621,
+        885898
+      ],
+      [
+        "search",
+        1129028,
+        1128078
+      ],
+      [
+        "exports",
+        929905,
+        929011
+      ],
+      [
+        "sync",
+        917506,
+        916558
+      ],
+      [
+        "gateway",
+        1140996,
+        1140088
+      ],
+      [
+        "batch",
+        959932,
+        958762
+      ],
+      [
+        "reports",
+        816426,
+        815168
+      ],
+      [
+        "billing",
+        542201,
+        541348
+      ],
+      [
+        "queue",
+        468824,
+        468035
+      ],
+      [
+        "proxy",
+        968451,
+        967374
+      ],
+      [
+        "backup",
+        646823,
+        646087
+      ],
+      [
+        "checkout",
+        806349,
+        805542
+      ],
+      [
+        "images",
+        1032222,
+        1031124
+      ],
+      [
+        "catalog",
+        793574,
+        792799
+      ],
+      [
+        "worker",
+        671218,
+        670486
+      ],
+      [
+        "payments",
+        944130,
+        943472
+      ],
+      [
+        "ingest",
+        1152357,
+        1150886
+      ],
+      [
+        "search",
+        979953,
+        979077
+      ],
+      [
+        "exports",
+        1039840,
+        1038825
+      ],
+      [
+        "sync",
+        1005805,
+        1004657
+      ],
+      [
+        "gateway",
+        1489210,
+        1487410
+      ],
+      [
+        "batch",
+        1082619,
+        1081693
+      ],
+      [
+        "reports",
+        1285131,
+        1283962
+      ],
+      [
+        "billing",
+        549538,
+        548555
+      ],
+      [
+        "queue",
+        432127,
+        431526
+      ],
+      [
+        "proxy",
+        783120,
+        782299
+      ],
+      [
+        "backup",
+        930860,
+        929776
+      ],
+      [
+        "checkout",
+        708130,
+        707177
+      ],
+      [
+        "images",
+        602408,
+        601874
+      ],
+      [
+        "catalog",
+        709198,
+        708285
+      ],
+      [
+        "worker",
+        843678,
+        842618
+      ],
+      [
+        "payments",
+        960336,
+        959458
+      ],
+      [
+        "ingest",
+        883063,
+        882426
+      ],
+      [
+        "search",
+        988211,
+        987366
+      ],
+      [
+        "exports",
+        1058329,
+        1057503
+      ],
+      [
+        "sync",
+        834864,
+        833549
+      ],
+      [
+        "gateway",
+        1184336,
+        1183246
+      ],
+      [
+        "batch",
+        1358095,
+        1357016
+      ],
+      [
+        "reports",
+        682576,
+        681725
+      ],
+      [
+        "billing",
+        472593,
+        471976
+      ],
+      [
+        "queue",
+        722070,
+        721092
+      ],
+      [
+        "proxy",
+        798734,
+        797923
+      ],
+      [
+        "backup",
+        832806,
+        831955
+      ],
+      [
+        "checkout",
+        597681,
+        597167
+      ],
+      [
+        "images",
+        779692,
+        778867
+      ],
+      [
+        "catalog",
+        681165,
+        680276
+      ],
+      [
+        "worker",
+        850989,
+        850017
+      ],
+      [
+        "payments",
+        1483006,
+        1481659
+      ],
+      [
+        "ingest",
+        786809,
+        786238
+      ],
+      [
+        "search",
+        854229,
+        853603
+      ],
+      [
+        "exports",
+        1226289,
+        1225368
+      ],
+      [
+        "sync",
+        877025,
+        875934
+      ],
+      [
+        "gateway",
+        789127,
+        788525
+      ],
+      [
+        "batch",
+        753908,
+        753310
+      ],
+      [
+        "reports",
+        669526,
+        668758
+      ],
+      [
+        "billing",
+        381322,
+        380845
+      ],
+      [
+        "queue",
+        579675,
+        578785
+      ],
+      [
+        "proxy",
+        742245,
+        741491
+      ],
+      [
+        "backup",
+        675158,
+        674382
+      ],
+      [
+        "checkout",
+        701123,
+        700385
+      ],
+      [
+        "images",
+        657594,
+        656968
+      ],
+      [
+        "catalog",
+        811934,
+        811000
+      ],
+      [
+        "worker",
+        941992,
+        941350
+      ],
+      [
+        "payments",
+        884731,
+        883906
+      ],
+      [
+        "ingest",
+        801445,
+        800477
+      ],
+      [
+        "search",
+        954820,
+        954002
+      ],
+      [
+        "exports",
+        847215,
+        846505
+      ],
+      [
+        "sync",
+        690372,
+        689812
+      ],
+      [
+        "gateway",
+        716426,
+        715769
+      ],
+      [
+        "batch",
+        813555,
+        812642
+      ],
+      [
+        "reports",
+        720517,
+        719661
+      ],
+      [
+        "billing",
+        397407,
+        396896
+      ],
+      [
+        "queue",
+        399894,
+        399359
+      ],
+      [
+        "proxy",
+        652935,
+        652340
+      ],
+      [
+        "backup",
+        645441,
+        644855
+      ],
+      [
+        "checkout",
+        637887,
+        637144
+      ],
+      [
+        "images",
+        834319,
+        833356
+      ],
+      [
+        "catalog",
+        822631,
+        821602
+      ],
+      [
+        "worker",
+        625885,
+        625218
+      ],
+      [
+        "payments",
+        961095,
+        957386
+      ],
+      [
+        "ingest",
+        759468,
+        758822
+      ],
+      [
+        "search",
+        840257,
+        839394
+      ],
+      [
+        "exports",
+        982642,
+        981666
+      ],
+      [
+        "sync",
+        954552,
+        953547
+      ],
+      [
+        "gateway",
+        903651,
+        902928
+      ],
+      [
+        "batch",
+        822992,
+        822262
+      ],
+      [
+        "reports",
+        674345,
+        673664
+      ],
+      [
+        "billing",
+        397930,
+        397523
+      ],
+      [
+        "queue",
+        439255,
+        438613
+      ],
+      [
+        "proxy",
+        1180613,
+        1179670
+      ],
+      [
+        "backup",
+        752880,
+        752091
+      ],
+      [
+        "checkout",
+        618301,
+        617717
+      ],
+      [
+        "images",
+        829420,
+        828567
+      ],
+      [
+        "catalog",
+        1156862,
+        1155577
+      ],
+      [
+        "worker",
+        813399,
+        777223
+      ],
+      [
+        "payments",
+        908730,
+        908047
+      ],
+      [
+        "ingest",
+        901742,
+        900954
+      ],
+      [
+        "search",
+        873091,
+        872482
+      ],
+      [
+        "exports",
+        1190256,
+        1188949
+      ],
+      [
+        "sync",
+        669679,
+        669173
+      ],
+      [
+        "gateway",
+        1836251,
+        1834593
+      ],
+      [
+        "batch",
+        1511243,
+        1509465
+      ],
+      [
+        "reports",
+        804355,
+        803479
+      ],
+      [
+        "billing",
+        456455,
+        455852
+      ],
+      [
+        "queue",
+        503174,
+        502400
+      ],
+      [
+        "proxy",
+        809408,
+        808321
+      ],
+      [
+        "backup",
+        1240543,
+        1239334
+      ],
+      [
+        "checkout",
+        761414,
+        760408
+      ],
+      [
+        "images",
+        1028116,
+        1027239
+      ],
+      [
+        "catalog",
+        945311,
+        915683
+      ],
+      [
+        "worker",
+        644806,
+        644207
+      ],
+      [
+        "payments",
+        880484,
+        879651
+      ],
+      [
+        "ingest",
+        2039353,
+        962174
+      ],
+      [
+        "search",
+        888452,
+        887434
+      ],
+      [
+        "exports",
+        839579,
+        838768
+      ],
+      [
+        "sync",
+        881409,
+        880504
+      ],
+      [
+        "gateway",
+        721165,
+        720409
+      ],
+      [
+        "batch",
+        867050,
+        866143
+      ],
+      [
+        "reports",
+        761081,
+        760200
+      ],
+      [
+        "billing",
+        506650,
+        505840
+      ],
+      [
+        "queue",
+        531097,
+        530252
+      ],
+      [
+        "proxy",
+        764556,
+        727219
+      ],
+      [
+        "backup",
+        655507,
+        654858
+      ],
+      [
+        "checkout",
+        720966,
+        720266
+      ],
+      [
+        "images",
+        712204,
+        711347
+      ],
+      [
+        "catalog",
+        1029558,
+        1028502
+      ],
+      [
+        "worker",
+        836545,
+        834178
+      ],
+      [
+        "payments",
+        1006374,
+        1005324
+      ],
+      [
+        "ingest",
+        718246,
+        717512
+      ],
+      [
+        "search",
+        1193412,
+        1192658
+      ],
+      [
+        "exports",
+        951369,
+        950261
+      ],
+      [
+        "sync",
+        1420764,
+        1288947
+      ],
+      [
+        "gateway",
+        875256,
+        874357
+      ],
+      [
+        "batch",
+        1107538,
+        1106758
+      ],
+      [
+        "reports",
+        1695492,
+        1693930
+      ],
+      [
+        "billing",
+        486499,
+        485514
+      ],
+      [
+        "queue",
+        566873,
+        566134
+      ],
+      [
+        "proxy",
+        1076056,
+        1074626
+      ],
+      [
+        "backup",
+        806158,
+        805157
+      ],
+      [
+        "checkout",
+        750087,
+        749216
+      ],
+      [
+        "images",
+        1189154,
+        1188046
+      ],
+      [
+        "catalog",
+        1029509,
+        1028427
+      ],
+      [
+        "worker",
+        1055562,
+        1054748
+      ],
+      [
+        "payments",
+        766310,
+        765810
+      ],
+      [
+        "ingest",
+        739715,
+        739024
+      ],
+      [
+        "search",
+        1383998,
+        1382691
+      ],
+      [
+        "exports",
+        768705,
+        768095
+      ],
+      [
+        "sync",
+        767758,
+        754964
+      ],
+      [
+        "gateway",
+        893102,
+        891913
+      ],
+      [
+        "batch",
+        770675,
+        770007
+      ],
+      [
+        "reports",
+        640794,
+        640231
+      ],
+      [
+        "billing",
+        449489,
+        448668
+      ],
+      [
+        "queue",
+        420908,
+        420228
+      ],
+      [
+        "proxy",
+        736681,
+        736049
+      ],
+      [
+        "backup",
+        735485,
+        734869
+      ],
+      [
+        "checkout",
+        619030,
+        618461
+      ],
+      [
+        "images",
+        867781,
+        867076
+      ],
+      [
+        "catalog",
+        659651,
+        658958
+      ],
+      [
+        "worker",
+        611840,
+        611393
+      ],
+      [
+        "payments",
+        883241,
+        882560
+      ],
+      [
+        "ingest",
+        868298,
+        867423
+      ],
+      [
+        "search",
+        928139,
+        927426
+      ],
+      [
+        "exports",
+        1123010,
+        1121595
+      ],
+      [
+        "sync",
+        813309,
+        812476
+      ],
+      [
+        "gateway",
+        741596,
+        740765
+      ],
+      [
+        "batch",
+        1060310,
+        1059221
+      ],
+      [
+        "reports",
+        944209,
+        943263
+      ],
+      [
+        "billing",
+        430709,
+        430042
+      ],
+      [
+        "queue",
+        639262,
+        638279
+      ],
+      [
+        "proxy",
+        1294906,
+        1293808
+      ],
+      [
+        "backup",
+        709014,
+        708367
+      ],
+      [
+        "checkout",
+        621917,
+        621372
+      ],
+      [
+        "images",
+        723890,
+        666073
+      ],
+      [
+        "catalog",
+        777300,
+        776555
+      ],
+      [
+        "worker",
+        696485,
+        695914
+      ],
+      [
+        "payments",
+        1002125,
+        992523
+      ],
+      [
+        "ingest",
+        830024,
+        829303
+      ],
+      [
+        "search",
+        829837,
+        829040
+      ],
+      [
+        "exports",
+        1064388,
+        1063260
+      ],
+      [
+        "sync",
+        712458,
+        711869
+      ],
+      [
+        "gateway",
+        831282,
+        830208
+      ],
+      [
+        "batch",
+        754453,
+        753742
+      ],
+      [
+        "reports",
+        656419,
+        655548
+      ],
+      [
+        "billing",
+        576142,
+        575489
+      ],
+      [
+        "queue",
+        654358,
+        653612
+      ],
+      [
+        "proxy",
+        962214,
+        961504
+      ],
+      [
+        "backup",
+        789188,
+        716772
+      ],
+      [
+        "checkout",
+        852130,
+        851438
+      ],
+      [
+        "images",
+        772738,
+        771848
+      ],
+      [
+        "catalog",
+        975074,
+        949347
+      ],
+      [
+        "worker",
+        789807,
+        788835
+      ],
+      [
+        "payments",
+        835424,
+        834690
+      ],
+      [
+        "ingest",
+        773192,
+        772556
+      ],
+      [
+        "search",
+        990139,
+        989348
+      ],
+      [
+        "exports",
+        1149930,
+        1148797
+      ],
+      [
+        "sync",
+        748187,
+        747357
+      ],
+      [
+        "gateway",
+        1191380,
+        1107424
+      ],
+      [
+        "batch",
+        740871,
+        740369
+      ],
+      [
+        "reports",
+        2131942,
+        2130632
+      ],
+      [
+        "billing",
+        405566,
+        405030
+      ],
+      [
+        "queue",
+        469811,
+        469224
+      ],
+      [
+        "proxy",
+        718913,
+        718005
+      ],
+      [
+        "backup",
+        618746,
+        618201
+      ],
+      [
+        "checkout",
+        623344,
+        622833
+      ],
+      [
+        "images",
+        681048,
+        680460
+      ],
+      [
+        "catalog",
+        771553,
+        770539
+      ],
+      [
+        "worker",
+        842232,
+        841271
+      ],
+      [
+        "payments",
+        982734,
+        981774
+      ],
+      [
+        "ingest",
+        888812,
+        888162
+      ],
+      [
+        "search",
+        976535,
+        975628
+      ],
+      [
+        "exports",
+        1230702,
+        1229542
+      ],
+      [
+        "sync",
+        750490,
+        749608
+      ],
+      [
+        "gateway",
+        711354,
+        710711
+      ],
+      [
+        "batch",
+        708189,
+        707653
+      ],
+      [
+        "reports",
+        678426,
+        677712
+      ],
+      [
+        "billing",
+        399413,
+        398759
+      ],
+      [
+        "queue",
+        401703,
+        401142
+      ],
+      [
+        "proxy",
+        665984,
+        665447
+      ],
+      [
+        "backup",
+        770531,
+        769592
+      ],
+      [
+        "checkout",
+        1498028,
+        1496365
+      ],
+      [
+        "images",
+        672196,
+        671564
+      ],
+      [
+        "catalog",
+        841179,
+        840255
+      ],
+      [
+        "worker",
+        724062,
+        723204
+      ],
+      [
+        "payments",
+        1054477,
+        1053457
+      ],
+      [
+        "ingest",
+        923117,
+        922112
+      ],
+      [
+        "search",
+        832224,
+        831640
+      ],
+      [
+        "exports",
+        1015528,
+        1014824
+      ],
+      [
+        "sync",
+        870132,
+        869172
+      ],
+      [
+        "gateway",
+        684556,
+        684051
+      ],
+      [
+        "batch",
+        881614,
+        880871
+      ],
+      [
+        "reports",
+        1788166,
+        1785465
+      ],
+      [
+        "billing",
+        1396605,
+        1394726
+      ],
+      [
+        "queue",
+        373823,
+        373368
+      ],
+      [
+        "proxy",
+        672041,
+        671353
+      ],
+      [
+        "backup",
+        587022,
+        586388
+      ]
+    ],
+    "supervisor": [
+      [
+        "checkout",
+        4767288,
+        4765455
+      ],
+      [
+        "images",
+        1890917,
+        1889693
+      ],
+      [
+        "catalog",
+        1635840,
+        1635092
+      ],
+      [
+        "worker",
+        1986688,
+        1985843
+      ],
+      [
+        "payments",
+        1922176,
+        1921174
+      ],
+      [
+        "ingest",
+        1938273,
+        1937360
+      ],
+      [
+        "search",
+        3167735,
+        3166896
+      ],
+      [
+        "exports",
+        3057972,
+        3055066
+      ],
+      [
+        "sync",
+        1726643,
+        1726050
+      ],
+      [
+        "gateway",
+        1932282,
+        1931083
+      ],
+      [
+        "batch",
+        4314035,
+        4311931
+      ],
+      [
+        "reports",
+        2266894,
+        2265488
+      ],
+      [
+        "billing",
+        963943,
+        962918
+      ],
+      [
+        "queue",
+        896497,
+        895808
+      ],
+      [
+        "proxy",
+        1741147,
+        1699212
+      ],
+      [
+        "backup",
+        2018174,
+        2017175
+      ],
+      [
+        "checkout",
+        1918255,
+        1917105
+      ],
+      [
+        "images",
+        2093882,
+        2092500
+      ],
+      [
+        "catalog",
+        1830941,
+        1830052
+      ],
+      [
+        "worker",
+        1528476,
+        1527970
+      ],
+      [
+        "payments",
+        3272377,
+        3270866
+      ],
+      [
+        "ingest",
+        2080985,
+        2080272
+      ],
+      [
+        "search",
+        2532130,
+        2530892
+      ],
+      [
+        "exports",
+        2402218,
+        2401493
+      ],
+      [
+        "sync",
+        2696604,
+        2695040
+      ],
+      [
+        "gateway",
+        2999464,
+        2997853
+      ],
+      [
+        "batch",
+        2475424,
+        2474248
+      ],
+      [
+        "reports",
+        2326304,
+        2324876
+      ],
+      [
+        "billing",
+        994665,
+        993845
+      ],
+      [
+        "queue",
+        976207,
+        975665
+      ],
+      [
+        "proxy",
+        1541891,
+        1541207
+      ],
+      [
+        "backup",
+        1983898,
+        1982802
+      ],
+      [
+        "checkout",
+        1544764,
+        1544087
+      ],
+      [
+        "images",
+        2251826,
+        2250458
+      ],
+      [
+        "catalog",
+        2109368,
+        2107519
+      ],
+      [
+        "worker",
+        2028429,
+        2027621
+      ],
+      [
+        "payments",
+        2294625,
+        2293637
+      ],
+      [
+        "ingest",
+        1949118,
+        1948060
+      ],
+      [
+        "search",
+        2939750,
+        2938409
+      ],
+      [
+        "exports",
+        3253069,
+        3177058
+      ],
+      [
+        "sync",
+        2147103,
+        2145867
+      ],
+      [
+        "gateway",
+        2646158,
+        2644456
+      ],
+      [
+        "batch",
+        2650833,
+        2649764
+      ],
+      [
+        "reports",
+        1556144,
+        1555495
+      ],
+      [
+        "billing",
+        1101045,
+        1100271
+      ],
+      [
+        "queue",
+        1069159,
+        1068233
+      ],
+      [
+        "proxy",
+        1782118,
+        1781135
+      ],
+      [
+        "backup",
+        1640682,
+        1639550
+      ],
+      [
+        "checkout",
+        2036560,
+        2035731
+      ],
+      [
+        "images",
+        1693431,
+        1692274
+      ],
+      [
+        "catalog",
+        2005396,
+        1964311
+      ],
+      [
+        "worker",
+        2346941,
+        2344941
+      ],
+      [
+        "payments",
+        2036449,
+        2035312
+      ],
+      [
+        "ingest",
+        2577240,
+        2575798
+      ],
+      [
+        "search",
+        2287313,
+        2274759
+      ],
+      [
+        "exports",
+        2716257,
+        2715130
+      ],
+      [
+        "sync",
+        2025596,
+        2024681
+      ],
+      [
+        "gateway",
+        2085153,
+        2043070
+      ],
+      [
+        "batch",
+        2176042,
+        2174972
+      ],
+      [
+        "reports",
+        1767191,
+        1766312
+      ],
+      [
+        "billing",
+        973510,
+        972755
+      ],
+      [
+        "queue",
+        1039328,
+        1038482
+      ],
+      [
+        "proxy",
+        1807052,
+        1805121
+      ],
+      [
+        "backup",
+        1902835,
+        1901678
+      ],
+      [
+        "checkout",
+        1630646,
+        1629768
+      ],
+      [
+        "images",
+        1669614,
+        1668160
+      ],
+      [
+        "catalog",
+        1998203,
+        1996755
+      ],
+      [
+        "worker",
+        3172917,
+        3171024
+      ],
+      [
+        "payments",
+        2074452,
+        2073382
+      ],
+      [
+        "ingest",
+        2132984,
+        2132047
+      ],
+      [
+        "search",
+        3105351,
+        3103680
+      ],
+      [
+        "exports",
+        2637306,
+        2636059
+      ],
+      [
+        "sync",
+        1613173,
+        1612458
+      ],
+      [
+        "gateway",
+        2083194,
+        2081659
+      ],
+      [
+        "batch",
+        2953492,
+        2950736
+      ],
+      [
+        "reports",
+        1795043,
+        1794224
+      ],
+      [
+        "billing",
+        943020,
+        942095
+      ],
+      [
+        "queue",
+        892743,
+        891765
+      ],
+      [
+        "proxy",
+        1767317,
+        1766547
+      ],
+      [
+        "backup",
+        1652023,
+        1651173
+      ],
+      [
+        "checkout",
+        2248603,
+        2247244
+      ],
+      [
+        "images",
+        1634549,
+        1633402
+      ],
+      [
+        "catalog",
+        1813126,
+        1810998
+      ],
+      [
+        "worker",
+        1775873,
+        1775063
+      ],
+      [
+        "payments",
+        2033975,
+        2030763
+      ],
+      [
+        "ingest",
+        1870400,
+        1869524
+      ],
+      [
+        "search",
+        3760009,
+        3758949
+      ],
+      [
+        "exports",
+        3778779,
+        3776753
+      ],
+      [
+        "sync",
+        1895298,
+        1894072
+      ],
+      [
+        "gateway",
+        1887666,
+        1886371
+      ],
+      [
+        "batch",
+        2163877,
+        2162905
+      ],
+      [
+        "reports",
+        1716406,
+        1715478
+      ],
+      [
+        "billing",
+        1020050,
+        1019052
+      ],
+      [
+        "queue",
+        1025751,
+        1024650
+      ],
+      [
+        "proxy",
+        1967849,
+        1966639
+      ],
+      [
+        "backup",
+        1888276,
+        1885185
+      ],
+      [
+        "checkout",
+        1733767,
+        1732758
+      ],
+      [
+        "images",
+        2122005,
+        2121357
+      ],
+      [
+        "catalog",
+        2299793,
+        2298452
+      ],
+      [
+        "worker",
+        1545407,
+        1544833
+      ],
+      [
+        "payments",
+        2113269,
+        2112222
+      ],
+      [
+        "ingest",
+        2174404,
+        2173330
+      ],
+      [
+        "search",
+        2393776,
+        2392858
+      ],
+      [
+        "exports",
+        2806732,
+        2805591
+      ],
+      [
+        "sync",
+        4316096,
+        4314175
+      ],
+      [
+        "gateway",
+        11177672,
+        11071509
+      ],
+      [
+        "batch",
+        4893673,
+        4891802
+      ],
+      [
+        "reports",
+        2072848,
+        2070985
+      ],
+      [
+        "billing",
+        954650,
+        953737
+      ],
+      [
+        "queue",
+        789846,
+        789357
+      ],
+      [
+        "proxy",
+        1589016,
+        1573069
+      ],
+      [
+        "backup",
+        1743651,
+        1739252
+      ],
+      [
+        "checkout",
+        1598128,
+        1597488
+      ],
+      [
+        "images",
+        1969505,
+        1968271
+      ],
+      [
+        "catalog",
+        2037944,
+        2037120
+      ],
+      [
+        "worker",
+        1842240,
+        1840704
+      ],
+      [
+        "payments",
+        1879271,
+        1869191
+      ],
+      [
+        "ingest",
+        1963813,
+        1892164
+      ],
+      [
+        "search",
+        2684823,
+        2683425
+      ],
+      [
+        "exports",
+        2322203,
+        2321205
+      ],
+      [
+        "sync",
+        1857500,
+        1856480
+      ],
+      [
+        "gateway",
+        2781449,
+        2709139
+      ],
+      [
+        "batch",
+        2779880,
+        2778523
+      ],
+      [
+        "reports",
+        1855406,
+        1854322
+      ],
+      [
+        "billing",
+        858405,
+        857652
+      ],
+      [
+        "queue",
+        830179,
+        829645
+      ],
+      [
+        "proxy",
+        1663689,
+        1662266
+      ],
+      [
+        "backup",
+        1461384,
+        1460763
+      ],
+      [
+        "checkout",
+        1470691,
+        1470148
+      ],
+      [
+        "images",
+        2002309,
+        1936846
+      ],
+      [
+        "catalog",
+        1994231,
+        1993461
+      ],
+      [
+        "worker",
+        1904119,
+        1832241
+      ],
+      [
+        "payments",
+        2179144,
+        2177885
+      ],
+      [
+        "ingest",
+        2459892,
+        2259487
+      ],
+      [
+        "search",
+        2409068,
+        2407827
+      ],
+      [
+        "exports",
+        2358115,
+        2354429
+      ],
+      [
+        "sync",
+        4237208,
+        3279926
+      ],
+      [
+        "gateway",
+        1915068,
+        1914115
+      ],
+      [
+        "batch",
+        2598268,
+        2530746
+      ],
+      [
+        "reports",
+        2145724,
+        2144475
+      ],
+      [
+        "billing",
+        1119658,
+        1119016
+      ],
+      [
+        "queue",
+        963285,
+        962539
+      ],
+      [
+        "proxy",
+        1950604,
+        1949528
+      ],
+      [
+        "backup",
+        1658611,
+        1657972
+      ],
+      [
+        "checkout",
+        1951994,
+        1950759
+      ],
+      [
+        "images",
+        2237890,
+        2236611
+      ],
+      [
+        "catalog",
+        2545224,
+        1920733
+      ],
+      [
+        "worker",
+        1767475,
+        1766311
+      ],
+      [
+        "payments",
+        1950831,
+        1880886
+      ],
+      [
+        "ingest",
+        1793844,
+        1793228
+      ],
+      [
+        "search",
+        3422171,
+        3348790
+      ],
+      [
+        "exports",
+        2585124,
+        2584137
+      ],
+      [
+        "sync",
+        2290284,
+        2289431
+      ],
+      [
+        "gateway",
+        2147321,
+        2146389
+      ],
+      [
+        "batch",
+        2728989,
+        2727701
+      ],
+      [
+        "reports",
+        1724593,
+        1723171
+      ],
+      [
+        "billing",
+        1190768,
+        1189672
+      ],
+      [
+        "queue",
+        1124525,
+        1122100
+      ],
+      [
+        "proxy",
+        1808099,
+        1807251
+      ],
+      [
+        "backup",
+        1657547,
+        1656249
+      ],
+      [
+        "checkout",
+        1688465,
+        1687491
+      ],
+      [
+        "images",
+        1785860,
+        1784724
+      ],
+      [
+        "catalog",
+        1715732,
+        1714494
+      ],
+      [
+        "worker",
+        1807981,
+        1806756
+      ],
+      [
+        "payments",
+        2571398,
+        2501573
+      ],
+      [
+        "ingest",
+        3957865,
+        3955275
+      ],
+      [
+        "search",
+        2643949,
+        2569335
+      ],
+      [
+        "exports",
+        2418447,
+        2417281
+      ],
+      [
+        "sync",
+        1780988,
+        1780110
+      ],
+      [
+        "gateway",
+        2544916,
+        2542930
+      ],
+      [
+        "batch",
+        2312655,
+        2309361
+      ],
+      [
+        "reports",
+        2633346,
+        2488049
+      ],
+      [
+        "billing",
+        1252187,
+        1251065
+      ],
+      [
+        "queue",
+        969853,
+        968998
+      ],
+      [
+        "proxy",
+        2325131,
+        2323451
+      ],
+      [
+        "backup",
+        1688025,
+        1686998
+      ],
+      [
+        "checkout",
+        1537696,
+        1536948
+      ],
+      [
+        "images",
+        2344229,
+        2342307
+      ],
+      [
+        "catalog",
+        1943705,
+        1942623
+      ],
+      [
+        "worker",
+        2244128,
+        2242499
+      ],
+      [
+        "payments",
+        2231369,
+        2016262
+      ],
+      [
+        "ingest",
+        2605959,
+        2604689
+      ],
+      [
+        "search",
+        3045406,
+        3043645
+      ],
+      [
+        "exports",
+        2367541,
+        2366384
+      ],
+      [
+        "sync",
+        1815886,
+        1737731
+      ],
+      [
+        "gateway",
+        1850514,
+        1849452
+      ],
+      [
+        "batch",
+        3700694,
+        3698409
+      ],
+      [
+        "reports",
+        1734966,
+        1733675
+      ],
+      [
+        "billing",
+        1014586,
+        1013345
+      ],
+      [
+        "queue",
+        1170441,
+        965514
+      ],
+      [
+        "proxy",
+        1842736,
+        1841248
+      ],
+      [
+        "backup",
+        1511336,
+        1510643
+      ],
+      [
+        "checkout",
+        1606200,
+        1605365
+      ],
+      [
+        "images",
+        2102197,
+        2100517
+      ],
+      [
+        "catalog",
+        1818934,
+        1818094
+      ],
+      [
+        "worker",
+        2005242,
+        2004230
+      ],
+      [
+        "payments",
+        2384319,
+        2383058
+      ],
+      [
+        "ingest",
+        2852510,
+        2848402
+      ],
+      [
+        "search",
+        2454150,
+        2452801
+      ],
+      [
+        "exports",
+        3006561,
+        3005212
+      ],
+      [
+        "sync",
+        2141412,
+        2139756
+      ],
+      [
+        "gateway",
+        2250743,
+        2248738
+      ],
+      [
+        "batch",
+        6259374,
+        6258058
+      ],
+      [
+        "reports",
+        2507469,
+        2368211
+      ],
+      [
+        "billing",
+        894589,
+        893957
+      ],
+      [
+        "queue",
+        884297,
+        883644
+      ],
+      [
+        "proxy",
+        2544073,
+        2541360
+      ],
+      [
+        "backup",
+        1738162,
+        1736967
+      ],
+      [
+        "checkout",
+        1566921,
+        1566230
+      ],
+      [
+        "images",
+        1839784,
+        1838215
+      ],
+      [
+        "catalog",
+        2081152,
+        2078418
+      ],
+      [
+        "worker",
+        2749457,
+        2676126
+      ],
+      [
+        "payments",
+        2163510,
+        2162662
+      ],
+      [
+        "ingest",
+        1816195,
+        1815135
+      ],
+      [
+        "search",
+        2547356,
+        2546129
+      ],
+      [
+        "exports",
+        3736032,
+        3395204
+      ],
+      [
+        "sync",
+        2015780,
+        2014197
+      ],
+      [
+        "gateway",
+        2012424,
+        2011516
+      ],
+      [
+        "batch",
+        2304083,
+        2303000
+      ],
+      [
+        "reports",
+        1689603,
+        1688826
+      ],
+      [
+        "billing",
+        1063852,
+        1062890
+      ],
+      [
+        "queue",
+        1068811,
+        1067852
+      ],
+      [
+        "proxy",
+        1654523,
+        1653675
+      ],
+      [
+        "backup",
+        1894089,
+        1893340
+      ],
+      [
+        "checkout",
+        2909264,
+        2783020
+      ],
+      [
+        "images",
+        1949887,
+        1948934
+      ],
+      [
+        "catalog",
+        1662996,
+        1662195
+      ],
+      [
+        "worker",
+        2048947,
+        1980417
+      ],
+      [
+        "payments",
+        1975794,
+        1974669
+      ],
+      [
+        "ingest",
+        2197285,
+        2195892
+      ],
+      [
+        "search",
+        8829246,
+        8137914
+      ],
+      [
+        "exports",
+        2363136,
+        2361805
+      ],
+      [
+        "sync",
+        1816572,
+        1815557
+      ],
+      [
+        "gateway",
+        1645384,
+        1644585
+      ],
+      [
+        "batch",
+        2408291,
+        2407109
+      ],
+      [
+        "reports",
+        1920865,
+        1919737
+      ],
+      [
+        "billing",
+        1521884,
+        1520549
+      ],
+      [
+        "queue",
+        973922,
+        973138
+      ],
+      [
+        "proxy",
+        2706305,
+        2627902
+      ],
+      [
+        "backup",
+        1511397,
+        1510613
+      ]
+    ],
+    "debate": [
+      [
+        "checkout",
+        4093084,
+        4091136
+      ],
+      [
+        "images",
+        3931008,
+        3929934
+      ],
+      [
+        "catalog",
+        2898064,
+        2896362
+      ],
+      [
+        "worker",
+        3055584,
+        3054610
+      ],
+      [
+        "payments",
+        3608379,
+        3606358
+      ],
+      [
+        "ingest",
+        2934059,
+        2933088
+      ],
+      [
+        "search",
+        2931500,
+        2930397
+      ],
+      [
+        "exports",
+        3538590,
+        3537319
+      ],
+      [
+        "sync",
+        2778326,
+        2777182
+      ],
+      [
+        "gateway",
+        3523741,
+        3522365
+      ],
+      [
+        "batch",
+        4618352,
+        4490504
+      ],
+      [
+        "reports",
+        3547021,
+        3545954
+      ],
+      [
+        "billing",
+        2175099,
+        2167445
+      ],
+      [
+        "queue",
+        2953795,
+        2952643
+      ],
+      [
+        "proxy",
+        3131769,
+        3130411
+      ],
+      [
+        "backup",
+        2502017,
+        2500981
+      ],
+      [
+        "checkout",
+        3741901,
+        3740676
+      ],
+      [
+        "images",
+        2747418,
+        2746370
+      ],
+      [
+        "catalog",
+        2523221,
+        2522109
+      ],
+      [
+        "worker",
+        2377938,
+        2377209
+      ],
+      [
+        "payments",
+        3229754,
+        3228438
+      ],
+      [
+        "ingest",
+        2881134,
+        2878896
+      ],
+      [
+        "search",
+        3502145,
+        3500853
+      ],
+      [
+        "exports",
+        3157900,
+        3156244
+      ],
+      [
+        "sync",
+        2889549,
+        2888229
+      ],
+      [
+        "gateway",
+        4129452,
+        4128064
+      ],
+      [
+        "batch",
+        3265841,
+        3263338
+      ],
+      [
+        "reports",
+        2823735,
+        2822498
+      ],
+      [
+        "billing",
+        2616808,
+        2615415
+      ],
+      [
+        "queue",
+        2800408,
+        2798957
+      ],
+      [
+        "proxy",
+        2978530,
+        2977083
+      ],
+      [
+        "backup",
+        2377488,
+        2376800
+      ],
+      [
+        "checkout",
+        2462916,
+        2461962
+      ],
+      [
+        "images",
+        2980575,
+        2979428
+      ],
+      [
+        "catalog",
+        2742654,
+        2741789
+      ],
+      [
+        "worker",
+        3111545,
+        3109970
+      ],
+      [
+        "payments",
+        3509517,
+        3508423
+      ],
+      [
+        "ingest",
+        3224289,
+        3223109
+      ],
+      [
+        "search",
+        3011854,
+        3010838
+      ],
+      [
+        "exports",
+        3237012,
+        3235317
+      ],
+      [
+        "sync",
+        3081261,
+        3080015
+      ],
+      [
+        "gateway",
+        3326588,
+        3325512
+      ],
+      [
+        "batch",
+        4586132,
+        4584664
+      ],
+      [
+        "reports",
+        3110068,
+        3108442
+      ],
+      [
+        "billing",
+        1902954,
+        1901987
+      ],
+      [
+        "queue",
+        3114308,
+        3112267
+      ],
+      [
+        "proxy",
+        2513470,
+        2512533
+      ],
+      [
+        "backup",
+        3253293,
+        3241009
+      ],
+      [
+        "checkout",
+        2987236,
+        2986396
+      ],
+      [
+        "images",
+        3789433,
+        3787786
+      ],
+      [
+        "catalog",
+        3147528,
+        3133822
+      ],
+      [
+        "worker",
+        2914797,
+        2913548
+      ],
+      [
+        "payments",
+        3715581,
+        3713846
+      ],
+      [
+        "ingest",
+        3317484,
+        3316211
+      ],
+      [
+        "search",
+        3232398,
+        3231296
+      ],
+      [
+        "exports",
+        4354213,
+        4328898
+      ],
+      [
+        "sync",
+        2780590,
+        2779905
+      ],
+      [
+        "gateway",
+        2895884,
+        2894376
+      ],
+      [
+        "batch",
+        3080958,
+        3080005
+      ],
+      [
+        "reports",
+        2712830,
+        2711878
+      ],
+      [
+        "billing",
+        2255347,
+        2254241
+      ],
+      [
+        "queue",
+        2493367,
+        2492132
+      ],
+      [
+        "proxy",
+        2688146,
+        2686879
+      ],
+      [
+        "backup",
+        2581098,
+        2579740
+      ],
+      [
+        "checkout",
+        2762808,
+        2761682
+      ],
+      [
+        "images",
+        2950231,
+        2949033
+      ],
+      [
+        "catalog",
+        2695938,
+        2694863
+      ],
+      [
+        "worker",
+        3395652,
+        3394287
+      ],
+      [
+        "payments",
+        3337924,
+        3336973
+      ],
+      [
+        "ingest",
+        3084477,
+        3083150
+      ],
+      [
+        "search",
+        3783671,
+        3782390
+      ],
+      [
+        "exports",
+        2720867,
+        2720131
+      ],
+      [
+        "sync",
+        3212871,
+        3210945
+      ],
+      [
+        "gateway",
+        3297606,
+        3296052
+      ],
+      [
+        "batch",
+        3680787,
+        3678961
+      ],
+      [
+        "reports",
+        3760703,
+        3759493
+      ],
+      [
+        "billing",
+        2409733,
+        2408701
+      ],
+      [
+        "queue",
+        2351814,
+        2350750
+      ],
+      [
+        "proxy",
+        2584710,
+        2583740
+      ],
+      [
+        "backup",
+        3007401,
+        3006063
+      ],
+      [
+        "checkout",
+        3330469,
+        3318497
+      ],
+      [
+        "images",
+        3622477,
+        3620833
+      ],
+      [
+        "catalog",
+        3120769,
+        3118986
+      ],
+      [
+        "worker",
+        2498620,
+        2497731
+      ],
+      [
+        "payments",
+        2990664,
+        2987169
+      ],
+      [
+        "ingest",
+        3097543,
+        3096493
+      ],
+      [
+        "search",
+        5917866,
+        5916083
+      ],
+      [
+        "exports",
+        3552420,
+        3549369
+      ],
+      [
+        "sync",
+        3366915,
+        3365480
+      ],
+      [
+        "gateway",
+        3278816,
+        3277410
+      ],
+      [
+        "batch",
+        3055513,
+        3054363
+      ],
+      [
+        "reports",
+        2934453,
+        2933773
+      ],
+      [
+        "billing",
+        1994401,
+        1993514
+      ],
+      [
+        "queue",
+        2328208,
+        2327613
+      ],
+      [
+        "proxy",
+        3130575,
+        3129151
+      ],
+      [
+        "backup",
+        2291957,
+        2291339
+      ],
+      [
+        "checkout",
+        2560675,
+        2559312
+      ],
+      [
+        "images",
+        4177410,
+        4176216
+      ],
+      [
+        "catalog",
+        3160662,
+        3159175
+      ],
+      [
+        "worker",
+        2691799,
+        2691043
+      ],
+      [
+        "payments",
+        3491385,
+        3490017
+      ],
+      [
+        "ingest",
+        3601309,
+        3599960
+      ],
+      [
+        "search",
+        2933967,
+        2933286
+      ],
+      [
+        "exports",
+        3187941,
+        3187225
+      ],
+      [
+        "sync",
+        4637943,
+        4635566
+      ],
+      [
+        "gateway",
+        7166700,
+        7162311
+      ],
+      [
+        "batch",
+        8495021,
+        8493180
+      ],
+      [
+        "reports",
+        3030930,
+        3029546
+      ],
+      [
+        "billing",
+        2279360,
+        2278309
+      ],
+      [
+        "queue",
+        2392205,
+        2021469
+      ],
+      [
+        "proxy",
+        2837517,
+        2835932
+      ],
+      [
+        "backup",
+        2990480,
+        2989273
+      ],
+      [
+        "checkout",
+        3033706,
+        3031999
+      ],
+      [
+        "images",
+        2776470,
+        2775597
+      ],
+      [
+        "catalog",
+        2678636,
+        2677254
+      ],
+      [
+        "worker",
+        2483534,
+        2482610
+      ],
+      [
+        "payments",
+        3157488,
+        3155873
+      ],
+      [
+        "ingest",
+        3119485,
+        3103047
+      ],
+      [
+        "search",
+        3502632,
+        3500944
+      ],
+      [
+        "exports",
+        3221519,
+        3145465
+      ],
+      [
+        "sync",
+        3090464,
+        3081140
+      ],
+      [
+        "gateway",
+        2795147,
+        2793886
+      ],
+      [
+        "batch",
+        4119064,
+        4117400
+      ],
+      [
+        "reports",
+        3086441,
+        3021974
+      ],
+      [
+        "billing",
+        1994697,
+        1993851
+      ],
+      [
+        "queue",
+        1966081,
+        1964953
+      ],
+      [
+        "proxy",
+        2763473,
+        2701388
+      ],
+      [
+        "backup",
+        2371196,
+        2370131
+      ],
+      [
+        "checkout",
+        2833006,
+        2831425
+      ],
+      [
+        "images",
+        4234163,
+        4232596
+      ],
+      [
+        "catalog",
+        3172525,
+        3170812
+      ],
+      [
+        "worker",
+        3086383,
+        3084971
+      ],
+      [
+        "payments",
+        3951884,
+        3950138
+      ],
+      [
+        "ingest",
+        3871143,
+        3869078
+      ],
+      [
+        "search",
+        4464612,
+        4463041
+      ],
+      [
+        "exports",
+        3717365,
+        3233824
+      ],
+      [
+        "sync",
+        4900466,
+        4827104
+      ],
+      [
+        "gateway",
+        2768198,
+        2767476
+      ],
+      [
+        "batch",
+        3127149,
+        3126242
+      ],
+      [
+        "reports",
+        3006419,
+        3005142
+      ],
+      [
+        "billing",
+        2390069,
+        2388694
+      ],
+      [
+        "queue",
+        2332322,
+        2137630
+      ],
+      [
+        "proxy",
+        2674560,
+        2673068
+      ],
+      [
+        "backup",
+        3400039,
+        3326601
+      ],
+      [
+        "checkout",
+        2865709,
+        2864890
+      ],
+      [
+        "images",
+        3003648,
+        3002300
+      ],
+      [
+        "catalog",
+        3882049,
+        3296719
+      ],
+      [
+        "worker",
+        2863126,
+        2861918
+      ],
+      [
+        "payments",
+        3087940,
+        3086501
+      ],
+      [
+        "ingest",
+        3204103,
+        3202876
+      ],
+      [
+        "search",
+        2986200,
+        2984992
+      ],
+      [
+        "exports",
+        3501030,
+        3500049
+      ],
+      [
+        "sync",
+        3001295,
+        2937189
+      ],
+      [
+        "gateway",
+        3005119,
+        3004344
+      ],
+      [
+        "batch",
+        3181989,
+        3011644
+      ],
+      [
+        "reports",
+        2679379,
+        2678298
+      ],
+      [
+        "billing",
+        2172401,
+        2171134
+      ],
+      [
+        "queue",
+        2112323,
+        2111417
+      ],
+      [
+        "proxy",
+        2628680,
+        2627288
+      ],
+      [
+        "backup",
+        3402489,
+        3389410
+      ],
+      [
+        "checkout",
+        3169491,
+        3090054
+      ],
+      [
+        "images",
+        3056213,
+        3055338
+      ],
+      [
+        "catalog",
+        2545421,
+        2472847
+      ],
+      [
+        "worker",
+        2530372,
+        2529318
+      ],
+      [
+        "payments",
+        2895070,
+        2894347
+      ],
+      [
+        "ingest",
+        5963145,
+        5961483
+      ],
+      [
+        "search",
+        3339576,
+        3338626
+      ],
+      [
+        "exports",
+        3302840,
+        3302068
+      ],
+      [
+        "sync",
+        3447650,
+        3373275
+      ],
+      [
+        "gateway",
+        3562569,
+        3531290
+      ],
+      [
+        "batch",
+        4310713,
+        4236288
+      ],
+      [
+        "reports",
+        7063314,
+        4835954
+      ],
+      [
+        "billing",
+        3563434,
+        3562261
+      ],
+      [
+        "queue",
+        2406240,
+        2405035
+      ],
+      [
+        "proxy",
+        3150328,
+        3056544
+      ],
+      [
+        "backup",
+        2570705,
+        2570012
+      ],
+      [
+        "checkout",
+        2964714,
+        2963713
+      ],
+      [
+        "images",
+        2877045,
+        2874225
+      ],
+      [
+        "catalog",
+        3046152,
+        3045076
+      ],
+      [
+        "worker",
+        2887879,
+        2886879
+      ],
+      [
+        "payments",
+        3544880,
+        3540826
+      ],
+      [
+        "ingest",
+        8019743,
+        7929121
+      ],
+      [
+        "search",
+        3499872,
+        3413714
+      ],
+      [
+        "exports",
+        3859971,
+        3857065
+      ],
+      [
+        "sync",
+        3362256,
+        3360231
+      ],
+      [
+        "gateway",
+        4033333,
+        4031803
+      ],
+      [
+        "batch",
+        3005740,
+        2928307
+      ],
+      [
+        "reports",
+        2867758,
+        2866335
+      ],
+      [
+        "billing",
+        2151989,
+        2150675
+      ],
+      [
+        "queue",
+        2360125,
+        2358647
+      ],
+      [
+        "proxy",
+        3400069,
+        3398932
+      ],
+      [
+        "backup",
+        3387819,
+        3386276
+      ],
+      [
+        "checkout",
+        2545142,
+        2544311
+      ],
+      [
+        "images",
+        3630258,
+        3628262
+      ],
+      [
+        "catalog",
+        3233972,
+        3154824
+      ],
+      [
+        "worker",
+        2590355,
+        2589251
+      ],
+      [
+        "payments",
+        3620912,
+        3542081
+      ],
+      [
+        "ingest",
+        4233753,
+        4232072
+      ],
+      [
+        "search",
+        3058827,
+        2976245
+      ],
+      [
+        "exports",
+        3699264,
+        3602511
+      ],
+      [
+        "sync",
+        3557120,
+        3554792
+      ],
+      [
+        "gateway",
+        3170794,
+        3169351
+      ],
+      [
+        "batch",
+        3195357,
+        3193731
+      ],
+      [
+        "reports",
+        3631037,
+        3629528
+      ],
+      [
+        "billing",
+        2536403,
+        2534694
+      ],
+      [
+        "queue",
+        2458157,
+        2456705
+      ],
+      [
+        "proxy",
+        2965767,
+        2879584
+      ],
+      [
+        "backup",
+        2788037,
+        2786846
+      ],
+      [
+        "checkout",
+        2330690,
+        2329869
+      ],
+      [
+        "images",
+        2398583,
+        2397633
+      ],
+      [
+        "catalog",
+        3226049,
+        3224148
+      ],
+      [
+        "worker",
+        3115127,
+        2983888
+      ],
+      [
+        "payments",
+        3291570,
+        3290148
+      ],
+      [
+        "ingest",
+        3300940,
+        3195427
+      ],
+      [
+        "search",
+        3676831,
+        3674378
+      ],
+      [
+        "exports",
+        3087308,
+        3085997
+      ],
+      [
+        "sync",
+        3251669,
+        3248919
+      ],
+      [
+        "gateway",
+        3149811,
+        3086207
+      ],
+      [
+        "batch",
+        3467899,
+        3466769
+      ],
+      [
+        "reports",
+        3049600,
+        2964923
+      ],
+      [
+        "billing",
+        2116141,
+        2115288
+      ],
+      [
+        "queue",
+        2331244,
+        2330428
+      ],
+      [
+        "proxy",
+        2873283,
+        2712820
+      ],
+      [
+        "backup",
+        2940327,
+        2938964
+      ],
+      [
+        "checkout",
+        2750221,
+        2748830
+      ],
+      [
+        "images",
+        3301889,
+        3300824
+      ],
+      [
+        "catalog",
+        2925412,
+        2923834
+      ],
+      [
+        "worker",
+        2964812,
+        2963553
+      ],
+      [
+        "payments",
+        3126195,
+        3124401
+      ],
+      [
+        "ingest",
+        3233784,
+        3232644
+      ],
+      [
+        "search",
+        5912667,
+        4594201
+      ],
+      [
+        "exports",
+        3244389,
+        3243024
+      ],
+      [
+        "sync",
+        3478754,
+        3397838
+      ],
+      [
+        "gateway",
+        3534835,
+        3533112
+      ],
+      [
+        "batch",
+        3724383,
+        3649160
+      ],
+      [
+        "reports",
+        4652769,
+        4649913
+      ],
+      [
+        "billing",
+        3209953,
+        3134545
+      ],
+      [
+        "queue",
+        2375615,
+        2374301
+      ],
+      [
+        "proxy",
+        2893928,
+        2892633
+      ],
+      [
+        "backup",
+        2529552,
+        2528719
+      ]
+    ],
+    "control": [
+      [
+        "checkout",
+        1470134,
+        1467500
+      ],
+      [
+        "images",
+        1309619,
+        1308673
+      ],
+      [
+        "catalog",
+        1053675,
+        1053107
+      ],
+      [
+        "worker",
+        1551456,
+        1550231
+      ],
+      [
+        "payments",
+        1556440,
+        1555637
+      ],
+      [
+        "ingest",
+        1382275,
+        1381627
+      ],
+      [
+        "search",
+        1677618,
+        1676483
+      ],
+      [
+        "exports",
+        1649265,
+        1648071
+      ],
+      [
+        "sync",
+        1350155,
+        1349501
+      ],
+      [
+        "gateway",
+        1322884,
+        1322238
+      ],
+      [
+        "batch",
+        1494044,
+        1493040
+      ],
+      [
+        "reports",
+        2191476,
+        2190062
+      ],
+      [
+        "billing",
+        756507,
+        755906
+      ],
+      [
+        "queue",
+        850724,
+        849764
+      ],
+      [
+        "proxy",
+        1511435,
+        1510105
+      ],
+      [
+        "backup",
+        1269701,
+        1268400
+      ],
+      [
+        "checkout",
+        1638158,
+        1636600
+      ],
+      [
+        "images",
+        1260687,
+        1259773
+      ],
+      [
+        "catalog",
+        1182550,
+        1181897
+      ],
+      [
+        "worker",
+        1297320,
+        1296238
+      ],
+      [
+        "payments",
+        1400185,
+        1399280
+      ],
+      [
+        "ingest",
+        1965769,
+        1964701
+      ],
+      [
+        "search",
+        1711301,
+        1710185
+      ],
+      [
+        "exports",
+        1634698,
+        1633879
+      ],
+      [
+        "sync",
+        1790344,
+        1789221
+      ],
+      [
+        "gateway",
+        3457539,
+        3456391
+      ],
+      [
+        "batch",
+        1928968,
+        1927783
+      ],
+      [
+        "reports",
+        1332103,
+        1331192
+      ],
+      [
+        "billing",
+        986453,
+        985367
+      ],
+      [
+        "queue",
+        871457,
+        869682
+      ],
+      [
+        "proxy",
+        1194328,
+        1193692
+      ],
+      [
+        "backup",
+        1264041,
+        1263392
+      ],
+      [
+        "checkout",
+        1406254,
+        1405232
+      ],
+      [
+        "images",
+        1210892,
+        1210157
+      ],
+      [
+        "catalog",
+        1784100,
+        1780848
+      ],
+      [
+        "worker",
+        1491994,
+        1490994
+      ],
+      [
+        "payments",
+        1756758,
+        1755355
+      ],
+      [
+        "ingest",
+        1640157,
+        1639276
+      ],
+      [
+        "search",
+        2223771,
+        2222401
+      ],
+      [
+        "exports",
+        1790500,
+        1789229
+      ],
+      [
+        "sync",
+        1592942,
+        1591778
+      ],
+      [
+        "gateway",
+        1581724,
+        1579240
+      ],
+      [
+        "batch",
+        1545568,
+        1544459
+      ],
+      [
+        "reports",
+        1463172,
+        1461935
+      ],
+      [
+        "billing",
+        1062128,
+        1061267
+      ],
+      [
+        "queue",
+        796638,
+        795965
+      ],
+      [
+        "proxy",
+        1189685,
+        1189007
+      ],
+      [
+        "backup",
+        1256683,
+        1255999
+      ],
+      [
+        "checkout",
+        1193200,
+        1192035
+      ],
+      [
+        "images",
+        1481913,
+        1480425
+      ],
+      [
+        "catalog",
+        1309708,
+        1308713
+      ],
+      [
+        "worker",
+        1173275,
+        1172338
+      ],
+      [
+        "payments",
+        1715576,
+        1714385
+      ],
+      [
+        "ingest",
+        1457844,
+        1430850
+      ],
+      [
+        "search",
+        1449508,
+        1447549
+      ],
+      [
+        "exports",
+        1510798,
+        1509684
+      ],
+      [
+        "sync",
+        1680508,
+        1679247
+      ],
+      [
+        "gateway",
+        1222641,
+        1221910
+      ],
+      [
+        "batch",
+        1397386,
+        1396462
+      ],
+      [
+        "reports",
+        1329323,
+        1328303
+      ],
+      [
+        "billing",
+        806378,
+        805767
+      ],
+      [
+        "queue",
+        878310,
+        877299
+      ],
+      [
+        "proxy",
+        1317799,
+        1317020
+      ],
+      [
+        "backup",
+        1496783,
+        1495158
+      ],
+      [
+        "checkout",
+        3137522,
+        3124136
+      ],
+      [
+        "images",
+        1337756,
+        1336710
+      ],
+      [
+        "catalog",
+        1565764,
+        1564556
+      ],
+      [
+        "worker",
+        1417976,
+        1416827
+      ],
+      [
+        "payments",
+        1500951,
+        1498870
+      ],
+      [
+        "ingest",
+        1484990,
+        1484029
+      ],
+      [
+        "search",
+        1947062,
+        1945512
+      ],
+      [
+        "exports",
+        2544542,
+        2542882
+      ],
+      [
+        "sync",
+        1766473,
+        1764850
+      ],
+      [
+        "gateway",
+        1530213,
+        1529117
+      ],
+      [
+        "batch",
+        2216209,
+        2214806
+      ],
+      [
+        "reports",
+        1505546,
+        1504489
+      ],
+      [
+        "billing",
+        1436187,
+        1434535
+      ],
+      [
+        "queue",
+        814463,
+        813598
+      ],
+      [
+        "proxy",
+        1120352,
+        1119678
+      ],
+      [
+        "backup",
+        1588907,
+        1587617
+      ],
+      [
+        "checkout",
+        1556891,
+        1555727
+      ],
+      [
+        "images",
+        1731442,
+        1730223
+      ],
+      [
+        "catalog",
+        1409444,
+        1408405
+      ],
+      [
+        "worker",
+        4802258,
+        1423686
+      ],
+      [
+        "payments",
+        3719768,
+        1863323
+      ],
+      [
+        "ingest",
+        1456536,
+        1455507
+      ],
+      [
+        "search",
+        2498291,
+        2495847
+      ],
+      [
+        "exports",
+        1535271,
+        1534105
+      ],
+      [
+        "sync",
+        1527187,
+        1526021
+      ],
+      [
+        "gateway",
+        1525464,
+        1524442
+      ],
+      [
+        "batch",
+        1557834,
+        1556679
+      ],
+      [
+        "reports",
+        1405381,
+        1404453
+      ],
+      [
+        "billing",
+        858659,
+        857576
+      ],
+      [
+        "queue",
+        1138717,
+        1137551
+      ],
+      [
+        "proxy",
+        1915599,
+        1914724
+      ],
+      [
+        "backup",
+        1157031,
+        1156176
+      ],
+      [
+        "checkout",
+        1411214,
+        1410222
+      ],
+      [
+        "images",
+        1554517,
+        1553527
+      ],
+      [
+        "catalog",
+        1058435,
+        1057880
+      ],
+      [
+        "worker",
+        1156856,
+        1156129
+      ],
+      [
+        "payments",
+        1375495,
+        1374636
+      ],
+      [
+        "ingest",
+        1367533,
+        1366722
+      ],
+      [
+        "search",
+        1988141,
+        1986874
+      ],
+      [
+        "exports",
+        1575179,
+        1574217
+      ],
+      [
+        "sync",
+        1850457,
+        1848552
+      ],
+      [
+        "gateway",
+        4770919,
+        4768597
+      ],
+      [
+        "batch",
+        3151492,
+        3149658
+      ],
+      [
+        "reports",
+        1231688,
+        1230659
+      ],
+      [
+        "billing",
+        851065,
+        849956
+      ],
+      [
+        "queue",
+        805025,
+        803932
+      ],
+      [
+        "proxy",
+        1763415,
+        1720390
+      ],
+      [
+        "backup",
+        1555868,
+        1554893
+      ],
+      [
+        "checkout",
+        1526756,
+        1524201
+      ],
+      [
+        "images",
+        1139373,
+        1138416
+      ],
+      [
+        "catalog",
+        1440340,
+        1439605
+      ],
+      [
+        "worker",
+        1629775,
+        1628584
+      ],
+      [
+        "payments",
+        1882360,
+        1880579
+      ],
+      [
+        "ingest",
+        1540291,
+        1539421
+      ],
+      [
+        "search",
+        2086801,
+        2085607
+      ],
+      [
+        "exports",
+        2252299,
+        2250673
+      ],
+      [
+        "sync",
+        1369742,
+        1368456
+      ],
+      [
+        "gateway",
+        1273267,
+        1272388
+      ],
+      [
+        "batch",
+        1862171,
+        1861187
+      ],
+      [
+        "reports",
+        1197011,
+        1196027
+      ],
+      [
+        "billing",
+        893292,
+        892107
+      ],
+      [
+        "queue",
+        752022,
+        751500
+      ],
+      [
+        "proxy",
+        1341484,
+        1340376
+      ],
+      [
+        "backup",
+        1194794,
+        1194190
+      ],
+      [
+        "checkout",
+        1228507,
+        1227869
+      ],
+      [
+        "images",
+        1500147,
+        1499265
+      ],
+      [
+        "catalog",
+        1316454,
+        1263306
+      ],
+      [
+        "worker",
+        1396098,
+        1395069
+      ],
+      [
+        "payments",
+        2004320,
+        2002930
+      ],
+      [
+        "ingest",
+        1467019,
+        1465955
+      ],
+      [
+        "search",
+        1490099,
+        1488903
+      ],
+      [
+        "exports",
+        1653470,
+        1447128
+      ],
+      [
+        "sync",
+        1553987,
+        1552700
+      ],
+      [
+        "gateway",
+        1241498,
+        1240845
+      ],
+      [
+        "batch",
+        1441380,
+        1440422
+      ],
+      [
+        "reports",
+        1285076,
+        1283853
+      ],
+      [
+        "billing",
+        790355,
+        789525
+      ],
+      [
+        "queue",
+        765111,
+        764355
+      ],
+      [
+        "proxy",
+        2777874,
+        2776160
+      ],
+      [
+        "backup",
+        1194800,
+        1193835
+      ],
+      [
+        "checkout",
+        1251640,
+        1250389
+      ],
+      [
+        "images",
+        1532478,
+        1531058
+      ],
+      [
+        "catalog",
+        1171079,
+        1099670
+      ],
+      [
+        "worker",
+        1148882,
+        1148295
+      ],
+      [
+        "payments",
+        1465598,
+        1464831
+      ],
+      [
+        "ingest",
+        1306453,
+        1305871
+      ],
+      [
+        "search",
+        1342866,
+        1342150
+      ],
+      [
+        "exports",
+        1456274,
+        1455295
+      ],
+      [
+        "sync",
+        1229315,
+        1228674
+      ],
+      [
+        "gateway",
+        1529295,
+        1527811
+      ],
+      [
+        "batch",
+        1327606,
+        1326831
+      ],
+      [
+        "reports",
+        1764311,
+        1762031
+      ],
+      [
+        "billing",
+        809689,
+        808788
+      ],
+      [
+        "queue",
+        1064864,
+        992545
+      ],
+      [
+        "proxy",
+        1414200,
+        1413075
+      ],
+      [
+        "backup",
+        1535346,
+        1534091
+      ],
+      [
+        "checkout",
+        1524704,
+        1523257
+      ],
+      [
+        "images",
+        1418984,
+        1417725
+      ],
+      [
+        "catalog",
+        1221511,
+        1220277
+      ],
+      [
+        "worker",
+        1318449,
+        1317397
+      ],
+      [
+        "payments",
+        1357137,
+        1356372
+      ],
+      [
+        "ingest",
+        1974661,
+        1971638
+      ],
+      [
+        "search",
+        1607703,
+        1606626
+      ],
+      [
+        "exports",
+        2027972,
+        2026633
+      ],
+      [
+        "sync",
+        1210032,
+        1209378
+      ],
+      [
+        "gateway",
+        1541745,
+        1541034
+      ],
+      [
+        "batch",
+        2024025,
+        2022714
+      ],
+      [
+        "reports",
+        1484926,
+        1425091
+      ],
+      [
+        "billing",
+        887013,
+        886050
+      ],
+      [
+        "queue",
+        911883,
+        910866
+      ],
+      [
+        "proxy",
+        1159123,
+        1158419
+      ],
+      [
+        "backup",
+        1102381,
+        1101767
+      ],
+      [
+        "checkout",
+        1145587,
+        1144932
+      ],
+      [
+        "images",
+        1538834,
+        1537782
+      ],
+      [
+        "catalog",
+        1284732,
+        1283746
+      ],
+      [
+        "worker",
+        1360226,
+        1290729
+      ],
+      [
+        "payments",
+        1440038,
+        1438979
+      ],
+      [
+        "ingest",
+        3073101,
+        3071282
+      ],
+      [
+        "search",
+        2039166,
+        2037868
+      ],
+      [
+        "exports",
+        2081157,
+        2079790
+      ],
+      [
+        "sync",
+        1730924,
+        1729763
+      ],
+      [
+        "gateway",
+        1604003,
+        1602827
+      ],
+      [
+        "batch",
+        1549967,
+        1548851
+      ],
+      [
+        "reports",
+        1352307,
+        1351486
+      ],
+      [
+        "billing",
+        757519,
+        756864
+      ],
+      [
+        "queue",
+        886514,
+        885752
+      ],
+      [
+        "proxy",
+        1417083,
+        1415999
+      ],
+      [
+        "backup",
+        1407451,
+        1406361
+      ],
+      [
+        "checkout",
+        1283594,
+        1282666
+      ],
+      [
+        "images",
+        1403211,
+        1402316
+      ],
+      [
+        "catalog",
+        1116391,
+        1115456
+      ],
+      [
+        "worker",
+        1386089,
+        1384807
+      ],
+      [
+        "payments",
+        1948124,
+        1947151
+      ],
+      [
+        "ingest",
+        1862839,
+        1861379
+      ],
+      [
+        "search",
+        2150048,
+        2148467
+      ],
+      [
+        "exports",
+        2170808,
+        2169586
+      ],
+      [
+        "sync",
+        1611189,
+        1609983
+      ],
+      [
+        "gateway",
+        1219638,
+        1218886
+      ],
+      [
+        "batch",
+        1456035,
+        1455154
+      ],
+      [
+        "reports",
+        2554148,
+        2552560
+      ],
+      [
+        "billing",
+        763373,
+        762631
+      ],
+      [
+        "queue",
+        849197,
+        848287
+      ],
+      [
+        "proxy",
+        1166209,
+        1165536
+      ],
+      [
+        "backup",
+        1654859,
+        1653631
+      ],
+      [
+        "checkout",
+        1236463,
+        1152584
+      ],
+      [
+        "images",
+        1220546,
+        1219576
+      ],
+      [
+        "catalog",
+        1783498,
+        1782443
+      ],
+      [
+        "worker",
+        1212154,
+        1211458
+      ],
+      [
+        "payments",
+        1528452,
+        1527177
+      ],
+      [
+        "ingest",
+        1642793,
+        1641386
+      ],
+      [
+        "search",
+        1878302,
+        1876293
+      ],
+      [
+        "exports",
+        1614583,
+        1613769
+      ],
+      [
+        "sync",
+        1209953,
+        1209253
+      ],
+      [
+        "gateway",
+        1453418,
+        1452515
+      ],
+      [
+        "batch",
+        1328264,
+        1327615
+      ],
+      [
+        "reports",
+        1516751,
+        1515366
+      ],
+      [
+        "billing",
+        784344,
+        783662
+      ],
+      [
+        "queue",
+        830318,
+        829370
+      ],
+      [
+        "proxy",
+        1332109,
+        1331217
+      ],
+      [
+        "backup",
+        1734508,
+        1733338
+      ],
+      [
+        "checkout",
+        1589881,
+        1588636
+      ],
+      [
+        "images",
+        1192698,
+        1191628
+      ],
+      [
+        "catalog",
+        1745865,
+        1744540
+      ],
+      [
+        "worker",
+        1225633,
+        1224346
+      ],
+      [
+        "payments",
+        1853526,
+        1851766
+      ],
+      [
+        "ingest",
+        1868885,
+        1800682
+      ],
+      [
+        "search",
+        1463165,
+        1462439
+      ],
+      [
+        "exports",
+        1592727,
+        1591556
+      ],
+      [
+        "sync",
+        1365967,
+        1364639
+      ],
+      [
+        "gateway",
+        1577529,
+        1576528
+      ],
+      [
+        "batch",
+        1328332,
+        1327401
+      ],
+      [
+        "reports",
+        2931042,
+        2927995
+      ],
+      [
+        "billing",
+        3758041,
+        3744649
+      ],
+      [
+        "queue",
+        924739,
+        923792
+      ],
+      [
+        "proxy",
+        1231592,
+        1230699
+      ],
+      [
+        "backup",
+        1376700,
+        1375511
+      ]
+    ]
+  }
+}
