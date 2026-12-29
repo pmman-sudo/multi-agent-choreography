@@ -1,0 +1,18 @@
+[
+  ["checkout", ["pool timeout", "connections full"], "database"],
+  ["images", ["no space", "writes failed"], "storage"],
+  ["catalog", ["dns failure", "packet loss"], "network"],
+  ["worker", ["oom killed", "memory high"], "memory"],
+  ["payments", ["pool timeout", "pool timeout", "pool timeout", "dns failure", "packet loss"], "network"],
+  ["ingest", ["writes failed", "writes failed", "writes failed", "oom killed"], "memory"],
+  ["search", ["memory high", "memory high", "memory high", "connections full", "slow query"], "database"],
+  ["exports", ["packet loss", "packet loss", "no space", "writes failed"], "storage"],
+  ["sync", ["slow query", "pool timeout", "dns failure"], "database"],
+  ["gateway", ["packet loss", "resolver timeout", "pool timeout"], "network"],
+  ["batch", ["memory high", "writes failed", "slow query"], "ask"],
+  ["reports", ["no space", "oom killed"], "ask"],
+  ["billing", ["latency spike"], "ask"],
+  ["queue", [], "ask"],
+  ["proxy", ["packet loss", "packet loss", "packet loss"], "network"],
+  ["backup", ["writes failed", "writes failed"], "storage"]
+]
