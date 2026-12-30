@@ -43,14 +43,16 @@ The debate judge picks **memory** after both advocates challenge each other's sc
 
 ## Results
 
-| Approach | Correct decisions | Mean time per incident | Mean CPU time |
+| Approach | Accuracy | Mean time per incident | Estimated CPU cost per incident (USD) |
 |---|---:|---:|---:|
-| Single agent | 13/16 | 4.23 µs | 4.19 µs |
-| Supervisor-worker | 13/16 | 10.74 µs | 10.63 µs |
-| Debate with a judge | 14/16 | 16.04 µs | 15.87 µs |
-| Single-agent control | **14/16** | **7.62 µs** | 7.49 µs |
+| **Single-agent baseline** | 13/16 (81.25%) | 4.23 µs | 5.83e-11 |
+| Supervisor-worker | 13/16 (81.25%) | 10.74 µs | 1.48e-10 |
+| Debate with a judge | 14/16 (87.50%) | 16.04 µs | 2.20e-10 |
+| Single-agent control | 14/16 (87.50%) | 7.62 µs | 1.04e-10 |
 
-For this task, I would use the single-agent control. The extra correct decision came from combining two ways of counting alerts. Adding a judge offered no further improvement on these cases.
+**Compared with the baseline**, the supervisor matched its accuracy. Debate gained 6.25 percentage points but took 279.0% more time and increased estimated CPU cost by 278.3%. Neither team was faster or cheaper.
+
+I would use the single-agent control. It matched every debate decision in 52.5% less time. [See the full baseline comparison](REPORT.md#comparison-with-the-single-agent-baseline) and [when to keep a single agent](REPORT.md#when-not-to-go-multi-agent).
 
 These are deterministic Python agents running locally. API spend was **$0**. I estimated compute cost from measured CPU time at an illustrative $0.05 per CPU-hour. The timings do not predict hosted LLM performance.
 
@@ -105,4 +107,4 @@ To extend the dataset, add a unique ID, a list of signals and an expected decisi
 | [.github/workflows/checks.yml](.github/workflows/checks.yml) | Tests and a short benchmark on pushes and pull requests |
 | [REPORT.md](REPORT.md) | Research, error analysis and recommendations |
 
-The report also covers [hierarchical teams and swarm handoffs](REPORT.md#decision-guide), [cost and loop controls](REPORT.md#operating-limits) and [when to keep a single agent](REPORT.md#when-not-to-go-multi-agent).
+The report also covers [hierarchical teams and swarm handoffs](REPORT.md#decision-guide) and [cost, context sharing, loop detection and escalation](REPORT.md#operating-limits).
