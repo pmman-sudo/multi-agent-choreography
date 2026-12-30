@@ -37,14 +37,31 @@ I defined [16 synthetic cases](incidents.json), including four where I expected 
 
 | Approach | Exact decisions | Asked user | Mean turns | Mean wall µs | Mean CPU µs | Estimated CPU USD |
 |---|---:|---:|---:|---:|---:|---:|
-| Single | 13/16 (81.25%) | 4 | 1.00 | 4.23 | 4.19 | 5.83e-11 |
-| Supervisor | 13/16 (81.25%) | 5 | 3.06 | 10.74 | 10.63 | 1.48e-10 |
+| **Single-agent baseline** | 13/16 (81.25%) | 4 | 1.00 | 4.23 | 4.19 | 5.83e-11 |
+| Supervisor-worker | 13/16 (81.25%) | 5 | 3.06 | 10.74 | 10.63 | 1.48e-10 |
 | Debate | 14/16 (87.50%) | 4 | 5.00 | 16.04 | 15.87 | 2.20e-10 |
-| Control | 14/16 (87.50%) | 4 | 1.00 | 7.62 | 7.49 | 1.04e-10 |
+| Single-agent control | 14/16 (87.50%) | 4 | 1.00 | 7.62 | 7.49 | 1.04e-10 |
 
 [Raw results and examples](results.json) come from Python 3.12.16 on Linux. After one untimed pass, I ran each approach for 15 batches of 200 calls per case, or 48,000 timed completions. Order rotated by case and repetition. The wall clock includes lookup, scoring, message recording and summary generation. It excludes loading and writing files. A turn means one trace entry. Repeating deterministic inputs reduces timing noise but leaves only 16 quality observations.
 
 I measured quality by exact agreement with the expected decision, including correct escalations. It does not measure prose quality. API cost was $0 per completion. CPU cost uses measured process seconds per completion multiplied by an illustrative $0.05 per CPU-hour and divided by 3,600. This excludes idle capacity, memory and billing minimums. These are local estimates, unsuitable for predicting hosted model latency or spend.
+
+### Comparison with the single-agent baseline
+
+I used one agent with the runbook lookup tool as the baseline. It counts every alert. The single-agent control is a separate check that gives one agent both of the debate team's scoring rules.
+
+| Approach | Accuracy change | Change in mean elapsed time | Change in estimated CPU cost |
+|---|---:|---:|---:|
+| **Single-agent baseline** | 0.00 pp | 0.0% | 0.0% |
+| Supervisor-worker | 0.00 pp | +153.8% | +153.5% |
+| Debate with a judge | +6.25 pp | +279.0% | +278.3% |
+| Single-agent control | +6.25 pp | +80.2% | +78.6% |
+
+I subtracted baseline accuracy from each accuracy to get percentage points (pp). For time and cost I used `100 × (approach / baseline − 1)` with the unrounded values in [results.json](results.json). Positive time and cost changes mean more resources per completion. All API charges were zero, so the cost comparison uses estimated CPU cost only.
+
+**Did a team beat one agent?** The supervisor tied the baseline on accuracy and used more time and compute. Debate got one additional case right, moving from 81.25% to 87.50%. That is a 6.25 percentage point gain, or a 7.69% relative increase in accuracy. Neither team beat the baseline on time or cost.
+
+The single-agent control made the same 16 decisions as debate. Its scoring rule is equivalent to the judge's rule by design. It took 52.5% less time and cost an estimated 52.8% less in CPU usage than debate. On these incidents I could get the entire accuracy gain by changing how one agent counted alerts.
 
 ### Where the decisions changed
 
@@ -67,6 +84,8 @@ When I compared the traces, I found that all the errors came from five incidents
 
 ## When not to go multi-agent
 
-I would keep a single owner for short lookups, tightly ordered changes, strict latency targets or tasks where all agents would consult identical evidence. Here the apparent 6.25 percentage point improvement over the first baseline disappeared against the stronger control. One additional correct case provides little evidence of general superiority.
+I would use the **single-agent control** for these incidents. If the priority were the lowest latency or CPU cost, I would choose the baseline and accept the one additional error in this sample.
 
-For this task, I would choose the single-agent control. It matched debate on every decision and took less than half the time. Before deploying a team, I would compare it against a tool-equipped single agent with the same information and budget on unseen incidents. I would track incorrect confident answers, unnecessary escalations, tail latency and cost per resolved incident. I would only add workers if independent investigations improved those outcomes enough to justify the overhead.
+I would also keep one agent for short lookups, ordered changes where each step depends on the last, or reviews where every agent has access to the same incomplete evidence. In the batch incident, all four approaches picked database when the expected response was to ask for more information. I would request a second metric before starting another round of debate.
+
+I would revisit a team if specialists could gather independent evidence, such as database connection counts and network traces, at the same time. I would test that design on unseen incidents against a single agent with the same tools and budget. I would look for fewer incorrect diagnoses or faster resolution at an acceptable cost. These 16 cases do not establish that broader advantage.
